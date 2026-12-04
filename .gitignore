@@ -1,0 +1,19 @@
+# Visual Studio
+.vs/
+
+# Build
+bin/
+obj/
+
+# Node
+node_modules/
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# OS Files
+Thumbs.db
+.DS_Store
