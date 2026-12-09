@@ -1,0 +1,6 @@
+@AeroMaint.Api_HostAddress = http://localhost:5227
+
+GET {{AeroMaint.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AeroMaint.Api/AeroMaint.Api.csproj" />
+  <Project Path="AeroMaint.Application/AeroMaint.Application.csproj" />
+  <Project Path="AeroMaint.Domain/AeroMaint.Domain.csproj" />
+  <Project Path="AeroMaint.Infrastructure/AeroMaint.Infrastructure.csproj" />
+</Solution>
