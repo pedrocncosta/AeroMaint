@@ -17,6 +17,22 @@ public class Aircraft
 
     public Aircraft(string registration, string manufacturer, string model)
     {
+        if (string.IsNullOrWhiteSpace(registration))
+        {
+            throw new DomainException(
+                "Registration is required.");
+        }
+        if (string.IsNullOrWhiteSpace(manufacturer))
+        {
+            throw new DomainException(
+                "Manufacturer is required.");
+        }
+        if (string.IsNullOrWhiteSpace(model))
+        {
+            throw new DomainException(
+                "Model is required.");
+        }
+
         Id = Guid.NewGuid();
         Registration = registration;
         Manufacturer = manufacturer;

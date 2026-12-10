@@ -1,16 +1,18 @@
+using AeroMaint.Api.Middlewares;
 using AeroMaint.Application.Abstractions.Repositories;
 using AeroMaint.Application.Commands.Aircraft.Handlers;
 using AeroMaint.Application.Queries.Aircraft.Handlers;
 using AeroMaint.Infrastructure.Persistence.Context;
 using AeroMaint.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
-using AeroMaint.Application.Commands.Aircraft.Handlers;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ApplicationDbContext>(
     options =>
-        options.UseInMemoryDatabase("AeroMaintDb"));
+        options.UseNpgsql(
+            builder.Configuration.GetConnectionString(
+                "DefaultConnection")));
 
 // Add services to the container.
 builder.Services.AddScoped<
@@ -41,6 +43,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseMiddleware<ExceptionMiddleware>();
 
 app.UseAuthorization();
 
