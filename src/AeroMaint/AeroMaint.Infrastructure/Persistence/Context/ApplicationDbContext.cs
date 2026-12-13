@@ -12,5 +12,7 @@ namespace AeroMaint.Infrastructure.Persistence.Context
         }
 
         public DbSet<Aircraft> Aircrafts => Set<Aircraft>();
+        public DbSet<MaintenanceOrder> MaintenanceOrders { get; set; }
+
     }
 }
