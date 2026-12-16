@@ -25,10 +25,10 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore
-        run: dotnet restore
+        run: dotnet restore .src/AeroMaint/AeroMaint.slnx 
 
       - name: Build
-        run: dotnet build --no-restore
+        run: dotnet build --no-restore .src/AeroMaint/AeroMaint.slnx 
 
       - name: Test
-        run: dotnet test --no-build
+        run: dotnet test --no-build .src/AeroMaint/AeroMaint.slnx 
