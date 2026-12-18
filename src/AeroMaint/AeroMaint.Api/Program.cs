@@ -1,7 +1,9 @@
 using AeroMaint.Api.Middlewares;
 using AeroMaint.Application.Abstractions.Repositories;
 using AeroMaint.Application.Commands.Aircraft.Handlers;
+using AeroMaint.Application.Commands.MaintenanceOrders.CreateMaintenanceOrder;
 using AeroMaint.Application.Queries.Aircraft.Handlers;
+using AeroMaint.Application.Queries.MaintenanceOrders.GetMaintenanceOrder;
 using AeroMaint.Infrastructure.Persistence.Context;
 using AeroMaint.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -28,7 +30,18 @@ builder.Services.AddScoped<
 builder.Services.AddScoped<
     UpdateAircraftModelCommandHandler>();
 
+builder.Services.AddScoped<
+    IMaintenanceOrderRepository,
+    MaintenanceOrderRepository>();
+
+builder.Services.AddScoped<
+    CreateMaintenanceOrderCommandHandler>();
+
+builder.Services.AddScoped<
+    GetMaintenanceOrderByIdQueryHandler>();
+
 builder.Services.AddControllers();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

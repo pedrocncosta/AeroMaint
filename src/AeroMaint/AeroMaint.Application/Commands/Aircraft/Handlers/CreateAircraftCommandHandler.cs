@@ -1,8 +1,7 @@
-﻿
-using AeroMaint.Application.Abstractions.Repositories;
+﻿using AeroMaint.Application.Abstractions.Repositories;
 
-namespace AeroMaint.Application.Commands.Aircraft.Handlers
-{
+namespace AeroMaint.Application.Commands.Aircraft.Handlers;
+
     public class CreateAircraftCommandHandler
     {
         private readonly IAircraftRepository _aircraftRepository;
@@ -25,4 +24,4 @@ namespace AeroMaint.Application.Commands.Aircraft.Handlers
             return aircraft.Id;
         }
     }
-}
+

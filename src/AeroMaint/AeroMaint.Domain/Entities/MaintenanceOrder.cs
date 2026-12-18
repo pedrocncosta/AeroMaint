@@ -23,6 +23,24 @@ public class MaintenanceOrder
         Guid aircraftId,
         Priority priority)
     {
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            throw new DomainException(
+                "Title is required.");
+        }
+
+        if (string.IsNullOrWhiteSpace(description))
+        {
+            throw new DomainException(
+                "Description is required.");
+        }
+
+        if (aircraftId == Guid.Empty)
+        {
+            throw new DomainException(
+                "AircraftId is required.");
+        }
+
         Id = Guid.NewGuid();
         Title = title;
         Description = description;
@@ -47,7 +65,7 @@ public class MaintenanceOrder
     {
         if (Status != MaintenanceStatus.InProgress)
         {
-            throw new InvalidOperationException(
+            throw new MaintenanceOrderInvalidStateException(
                 "Only maintenance orders in progress can be completed.");
         }
 

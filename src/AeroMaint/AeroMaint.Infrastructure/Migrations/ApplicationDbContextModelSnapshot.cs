@@ -47,6 +47,34 @@ namespace AeroMaint.Infrastructure.Migrations
 
                     b.ToTable("Aircrafts");
                 });
+
+            modelBuilder.Entity("AeroMaint.Domain.Entities.MaintenanceOrder", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AircraftId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MaintenanceOrders");
+                });
 #pragma warning restore 612, 618
         }
     }
